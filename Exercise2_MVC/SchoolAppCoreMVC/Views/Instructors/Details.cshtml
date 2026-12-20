@@ -1,0 +1,40 @@
+@model SchoolAppCoreMVC.Models.Instructor
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Instructor</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-3">
+            First Name
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            Last Name
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-3">
+            Hire Date
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.HireDate)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" class="btn btn-secondary" asp-route-id="@Model?.InstructorID">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

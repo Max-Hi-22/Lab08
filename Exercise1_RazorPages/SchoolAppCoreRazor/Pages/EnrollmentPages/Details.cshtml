@@ -1,0 +1,45 @@
+@page
+@model SchoolAppCoreRazor.Pages.EnrollmentPages.DetailsModel
+
+@{
+    ViewData["Title"] = "Enrollment Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Enrollment</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            Course
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Enrollment.CourseID)
+            @if (Model.Enrollment.Course != null)
+            {
+                <span> - @Model.Enrollment.Course.Title</span>
+            }
+        </dd>
+        <dt class="col-sm-3">
+            Student
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Enrollment.StudentID)
+            @if (Model.Enrollment.Student != null)
+            {
+                <span> - @Model.Enrollment.Student.FirstName @Model.Enrollment.Student.LastName</span>
+            }
+        </dd>
+        <dt class="col-sm-3">
+            Grade
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Enrollment.Grade)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Enrollment.EnrollmentID" class="btn btn-primary">Edit</a>
+    <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+</div>

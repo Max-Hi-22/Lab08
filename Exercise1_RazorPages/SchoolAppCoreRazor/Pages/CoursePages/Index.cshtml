@@ -1,0 +1,67 @@
+@page
+@model SchoolAppCoreRazor.Pages.CoursePages.IndexModel
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Courses</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>
+                Title
+            </th>
+            <th>
+                Credits
+            </th>
+            <th>
+                Department
+            </th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Course != null && Model.Course.Any())
+        {
+            @foreach (var item in Model.Course) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(model => item.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Credits)
+                    </td>
+                    <td>
+                        @if (item.Department != null)
+                        {
+                            @($"{item.DepartmentID} - {item.Department.DepartmentName}")
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(model => item.DepartmentID)
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-page="./Edit" asp-route-id="@item.CourseID">Edit</a> |
+                        <a asp-page="./Details" asp-route-id="@item.CourseID">Details</a> |
+                        <a asp-page="./Delete" asp-route-id="@item.CourseID">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted py-3">
+                    No courses found. Click "Create New" to add one.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

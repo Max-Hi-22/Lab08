@@ -1,0 +1,37 @@
+@page
+@model SchoolAppCoreRazor.Pages.InstructorPages.DetailsModel
+
+@{
+    ViewData["Title"] = "Instructor Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Instructor</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            First Name
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Instructor.FirstName)
+        </dd>
+        <dt class="col-sm-3">
+            Last Name
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Instructor.LastName)
+        </dd>
+        <dt class="col-sm-3">
+            Hire Date
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Instructor.HireDate)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Instructor.InstructorID" class="btn btn-primary">Edit</a>
+    <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+</div>

@@ -1,0 +1,40 @@
+@page
+@model SchoolAppCoreRazor.Pages.StudentPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Student</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            First Name
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Student.FirstName)
+        </dd>
+        <dt class="col-sm-3">
+            Last Name
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Student.LastName)
+        </dd>
+        <dt class="col-sm-3">
+            Enrollment Date
+        </dt>
+        <dd class="col-sm-9">
+            @Model.Student.EnrollmentDate.ToString("dd/MM/yyyy h:mm:ss tt")
+        </dd>
+    </dl>
+
+    <form method="post" class="d-flex gap-2">
+        <input type="hidden" asp-for="Student.StudentID" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>
